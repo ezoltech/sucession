@@ -17,7 +17,7 @@ Hover any circle to reveal its curved Ge'ez/Amharic label, click to smoothly zoo
 The checked-in configuration renders **459 circles** across a central radial group (**439 circles**) and a four-arm cross (**20 circles**):
 
 ### Center Circle (`src/data/circles.json`)
-* **እግዚእነ ወአምላክነ ወመድሃኒነ ኢየሱስ ክርስቶስ (Jesus Christ):** Includes Ge'ez passages from the Gospels (John 1:1–14, John 3:13–16) and Pauline Epistles (1 Timothy 3:16), a Ge'ez summary of His salvific economy (*ነገረ ድኅነት*) from the Ethiopian Synaxarium and Liturgy, and the **9 Major Feasts** (`፱ቱ ዓበይት በዓላት`) and **9 Minor Feasts** (`፱ቱ ንኡሳን በዓላት`) of the Lord alongside monthly commemorations (`በ፳፱`).
+* **እግዚእነ ወአምላክነ ወመድሃኒነ ኢየሱስ ክርስቶስ (Jesus Christ):** Includes Amharic passages from the Gospels (John 1:1–14, John 3:13–16) and Pauline Epistles (1 Timothy 3:16), an Amharic summary of His salvific economy (*ነገረ ድኅነት*) from the Ethiopian Synaxarium and Church teaching, and the **9 Major Feasts** (`፱ቱ ዓበይት በዓላት`) and **9 Minor Feasts** (`፱ቱ ንኡሳን በዓላት`) of the Lord alongside monthly commemorations (`በ፳፱`).
 
 ### Concentric Center Layers (`src/data/layers.json`)
 1. **Layer 1 — `፲፪ቱ ሃዋርያት ቅዱሳን` (The 12 Holy Apostles · 12 circles):** Complete Amharic biographies, individual feast days, and shared feasts (`ሰኔ ፳–፳፩`, `ሐምሌ ፭`) from `መጽሐፈ ስንክሳር`.

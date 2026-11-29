@@ -1,4 +1,4 @@
-import { readdir, mkdir, stat } from "node:fs/promises";
+import { readdir, mkdir, stat, rm } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
@@ -22,6 +22,17 @@ export async function optimizeImage(source) {
   const extension = path.extname(absoluteSource).toLowerCase();
   if (!supported.has(extension)) return 0;
 
+  // NEW: sniff the real format before handing the file to Sharp
+  let metadata;
+  try {
+    metadata = await sharp(absoluteSource).metadata();
+  } catch (error) {
+    console.warn(
+      `⚠️  Skipping ${relative}: not a readable image (${error.message})`,
+    );
+    return 0;
+  }
+
   const sourceInfo = await stat(absoluteSource);
   let processed = 0;
   for (const width of widths) {
@@ -38,17 +49,27 @@ export async function optimizeImage(source) {
     }
     if (outputInfo && outputInfo.mtimeMs >= sourceInfo.mtimeMs) continue;
 
-    await sharp(absoluteSource)
-      .rotate()
-      .resize({
-        width,
-        height: width,
-        fit: "inside",
-        withoutEnlargement: true,
-      })
-      .webp({ quality: 80, effort: 4 })
-      .toFile(output);
-    processed++;
+    try {
+      await sharp(absoluteSource)
+        .rotate()
+        .resize({
+          width,
+          height: width,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
+        .webp({ quality: 80, effort: 4 })
+        .toFile(output);
+      processed++;
+    } catch (error) {
+      console.warn(`⚠️  Skipping ${relative} @ ${width}px: ${error.message}`);
+      // Remove the partially-written output so the next run retries it
+      try {
+        await stat(output).then(() => rm(output));
+      } catch {
+        /* ignore */
+      }
+    }
   }
   return processed;
 }
