@@ -152,6 +152,7 @@ function toDetails(v) {
 function normalise(raw, fallbackTitle, autoColor = null) {
   const d = raw && typeof raw === "object" ? raw : null;
   return {
+    ...d,
     title: d?.title || d?.name || fallbackTitle,
     subtitle: d?.subtitle || "",
     subtitleLabel: d?.subtitleLabel,

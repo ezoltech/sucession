@@ -2,10 +2,13 @@
   "center": {
     "title": "እግዚእነ ወአምላክነ ወመድሃኒነ ኢየሱስ ክርስቶስ ዘሎቱ ስብሃት ወአኮቴት",
     "titleAmharic": "ጌታችንና አምላካችን መድኃኒታችን ኢየሱስ ክርስቶስ ምስጋናና ውዳሴ ለእርሱ ይሁን",
+    "titleEnglish": "Our Lord, God, and Savior Jesus Christ",
     "subtitle": "ወልደ እግዚአብሔር ሕያው · መድኃኔ ዓለም",
     "subtitleAmharic": "የሕያው እግዚአብሔር ልጅ · የዓለም መድኃኒት",
+    "subtitleEnglish": "Son of the Living God · Savior of the World",
     "subtitleLabel": "አምላክ ወመድኃኒ",
     "subtitleLabelAmharic": "አምላክና መድኃኒት",
+    "subtitleLabelEnglish": "God and Savior",
     "image": "/images/demo/lord.jpg",
     "color": "#b4491c",
     "description": [
@@ -18,11 +21,28 @@
       "በመጽሐፈ ስንክሳር ሥርዓትና በድኅነት ታሪክ መሠረት፡ የማይመረመርና የማይያዝ አምላክ ሰውን ስለ ወደደ ከሰማይ ወረደ፤ ከእመቤታችን ቅድስት ድንግል ማርያም በማይነገር የሥጋዌ ምስጢር ተወለደ (፩ ጢሞ. ፫፥፲፮)። በዮርዳኖስ ተጠመቀ፣ የመንግሥትን ወንጌል አስተማረ፣ በበረሀ ጾመ፣ በቀራንዮ በመስቀል ላይ ተሰቀለ ቅዱስ ደሙንም ለዓለሙ ሁሉ ቤዛ አፈሰሰ፣ ወደ ሲኦል ወርዶ የጻድቃንን ነፍሳት አወጣ፣ በሦስተኛው ቀን ከሙታን ተነሥቶ ሞትን ደመሰሰ፣ በክብር ወደ ሰማያት ዐረገ በአባቱ ቀኝ ተቀመጠ፣ ቅዱስ መንፈሱንም በሐዋርያቱ ላይ ላከ።",
       "የጌታችን በዓላት በኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን፦ ዘጠኙ ዐበይት በዓላት (ትስብእት መጋቢት ፳፱ · ልደት ታኅሣሥ ፳፱ · ጥምቀት ጥር ፲፩ · ደብረ ታቦር ነሐሴ ፲፫ · ሆሣዕና · ስቅለት · ትንሣኤ · ዕርገት · ጰራቅሊጦስ) እና ዘጠኙ ንዑሳን በዓላት (ስብከት · ብርሃን · ኖላዊ · ግዝረት ጥር ፮ · ልደተ ስምዖን የካቲት ፰ · ቃና ዘገሊላ ጥር ፲፪ · ደብረ ዘይት · መስቀል መስከረም ፲፯ · መጋቢት መስቀል መጋቢት ፲) ናቸው፤ በየወሩም በ፳፱ (29) ቀን የወልድ በዓል ይከበራል።"
     ],
+    "descriptionEnglish": [
+      "\"No one has ascended into heaven except the one who descended from heaven—the Son of Man, who is in heaven. For God so loved the world that he gave his only Son, so that whoever believes in him should not perish but have eternal life.\" (John 3:13–16) — The Gospel of John also declares: \"In the beginning was the Word, and the Word was with God, and the Word was God... And the Word became flesh and dwelt among us, and we saw his glory, glory as of the only Son from the Father, full of grace and truth.\" (John 1:1–14)",
+      "According to the Ethiopian Synaxarium and the Church's teaching on the mystery of salvation, the incomprehensible and limitless God became man through love for humanity. He was born of the Virgin Mary in a mystery beyond words (1 Timothy 3:16). He was baptized in the Jordan, proclaimed the Gospel, fasted in the wilderness, was crucified on the Cross at Golgotha, shed his holy blood for the redemption of the world, descended into Hades and freed the souls of the righteous, rose from the dead on the third day, ascended to heaven in glory, and sent his Holy Spirit upon the Apostles.",
+      "The Ethiopian Orthodox Tewahedo Church commemorates nine great feasts and nine minor feasts of our Lord: the Annunciation, Nativity, Baptism, Transfiguration, Hosanna, Crucifixion, Resurrection, Ascension, and Pentecost, together with the lesser commemorations listed in the Synaxarium. The commemoration of the Son is observed on the 29th of every Ethiopian month."
+    ],
     "details": [
       { "label": "፱ቱ ዓበይት በዓላት", "value": "ትስብእት (መጋቢት ፳፱) · ልደት (ታኅሣሥ ፳፱) · ጥምቀት (ጥር ፲፩) · ደብረ ታቦር (ነሐሴ ፲፫) · ሆሣዕና · ስቅለት · ትንሣኤ · ዕርገት · ጰራቅሊጦስ" },
       { "label": "፱ቱ ንኡሳን በዓላት", "value": "ስብከት · ብርሃን · ኖላዊ · ግዝረት (ጥር ፮) · ልደተ ስምዖን (የካቲት ፰) · ቃና ዘገሊላ (ጥር ፲፪) · ደብረ ዘይት · መስቀል (መስከረም ፲፯ · መጋቢት ፲)" },
       { "label": "ወርኀዊ በዓል", "value": "በኵሉ ወርኅ በ፳፱ (29) ዕለት" },
       { "label": "ምንጭ", "value": "መጽሐፍ ቅዱስ (ግዕዝ) · መጽሐፈ ስንክሳር" }
+    ],
+    "detailsAmharic": [
+      { "label": "ዘጠኙ ዓበይት በዓላት", "value": "ስብከት · ልደት · ጥምቀት · ለቃና ዘገሊላ · ደብረ ታቦር · ሆሣዕና · ስቅለት · ትንሣኤ · ዕርገት · ጰራቅሊጦስ" },
+      { "label": "ዘጠኙ ንኡሳን በዓላት", "value": "ስብከት · ብርሃን · ኖላዊ · ግዝረት · ልደተ ስምዖን · ቃና ዘገሊላ · ደብረ ዘይት · መስቀል" },
+      { "label": "ወርኃዊ በዓል", "value": "በየወሩ በ29ኛው ቀን" },
+      { "label": "ምንጭ", "value": "መጽሐፍ ቅዱስ · መጽሐፈ ስንክሳር" }
+    ],
+    "detailsEnglish": [
+      { "label": "Nine Great Feasts", "value": "Annunciation · Nativity · Baptism · Wedding at Cana · Transfiguration · Hosanna · Crucifixion · Resurrection · Ascension · Pentecost" },
+      { "label": "Nine Minor Feasts", "value": "Nativity of Simeon · Child in the Temple · Marriage at Cana · Entry into the Temple · Mission of the Twelve · Palm Sunday · Cross · Other commemorations" },
+      { "label": "Monthly Feast", "value": "The Son is commemorated on the 29th day of every Ethiopian month" },
+      { "label": "Sources", "value": "Holy Bible · Ethiopian Synaxarium" }
     ]
   },
   "layers": [

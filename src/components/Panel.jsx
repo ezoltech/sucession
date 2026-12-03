@@ -253,7 +253,7 @@ export default function Panel({
   prevLayer = null,
   nextLayer = null,
   collapsed,
-  centerLang = "geez",
+  centerLang = "amharic",
   onToggleLang,
   onToggle,
   onSelect,
@@ -268,17 +268,40 @@ export default function Panel({
   const isCentre = isNode && selected.layer === 0 && selected.group === "c";
   // For the centre circle, resolve text based on language toggle
   const centreTitle = isCentre
-    ? centerLang === "amharic" && d.titleAmharic ? d.titleAmharic : d.title
+    ? centerLang === "amharic"
+      ? (d.titleAmharic || d.title)
+      : centerLang === "english"
+        ? (d.titleEnglish || d.title)
+        : d.title
     : null;
   const centreSubtitle = isCentre
-    ? centerLang === "amharic" && d.subtitleAmharic ? d.subtitleAmharic : d.subtitle
+    ? centerLang === "amharic"
+      ? (d.subtitleAmharic || d.subtitle)
+      : centerLang === "english"
+        ? (d.subtitleEnglish || d.subtitle)
+        : d.subtitle
     : null;
   const centreSubtitleLabel = isCentre
-    ? centerLang === "amharic" && d.subtitleLabelAmharic ? d.subtitleLabelAmharic : d.subtitleLabel
+    ? centerLang === "amharic"
+      ? (d.subtitleLabelAmharic || d.subtitleLabel)
+      : centerLang === "english"
+        ? (d.subtitleLabelEnglish || d.subtitleLabel)
+        : d.subtitleLabel
     : null;
   const centreDesc = isCentre
-    ? centerLang === "amharic" && d.descriptionAmharic ? d.descriptionAmharic : d.description
+    ? centerLang === "amharic"
+      ? (d.descriptionAmharic || d.description)
+      : centerLang === "english"
+        ? (d.descriptionEnglish || d.description)
+        : d.description
     : null;
+  const centreDetails = isCentre
+    ? centerLang === "amharic"
+      ? (d.detailsAmharic || d.details)
+      : centerLang === "english"
+        ? (d.detailsEnglish || d.details)
+        : d.details
+    : d?.details || [];
 
   const crossed = formation.groups.length > 1;
   // where a circle's own text lives, so the "no description yet" hint points at the right file
@@ -426,16 +449,23 @@ export default function Panel({
                       <button
                         type="button"
                         className={`lang-tab${centerLang === "geez" ? " is-active" : ""}`}
-                        onClick={() => centerLang !== "geez" && onToggleLang?.()}
+                        onClick={() => onToggleLang?.("geez")}
                       >
                         ግዕዝ
                       </button>
                       <button
                         type="button"
                         className={`lang-tab${centerLang === "amharic" ? " is-active" : ""}`}
-                        onClick={() => centerLang !== "amharic" && onToggleLang?.()}
+                        onClick={() => onToggleLang?.("amharic")}
                       >
                         አማርኛ
+                      </button>
+                      <button
+                        type="button"
+                        className={`lang-tab${centerLang === "english" ? " is-active" : ""}`}
+                        onClick={() => onToggleLang?.("english")}
+                      >
+                        English
                       </button>
                     </div>
                   )}
@@ -448,9 +478,9 @@ export default function Panel({
                     </p>
                   )}
                 </section>
-                {d.details.length > 0 && (
+                {(isCentre ? centreDetails : d.details).length > 0 && (
                   <dl className="details">
-                    {d.details.map((row, i) => (
+                    {(isCentre ? centreDetails : d.details).map((row, i) => (
                       <div key={i} className="detail-row">
                         <dt>{row.label}</dt>
                         <dd>{row.value}</dd>

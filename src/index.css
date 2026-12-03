@@ -1562,6 +1562,44 @@ button.token:hover {
   }
 }
 
+/* ───────── Center language tabs ───────── */
+.lang-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lang-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  padding: 7px 9px;
+  transition:
+    background 160ms var(--ease-snap),
+    border-color 160ms var(--ease-snap),
+    color 160ms var(--ease-snap);
+}
+
+.lang-tab:hover {
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.lang-tab.is-active {
+  background: var(--surface-raised);
+  border-color: var(--border-medium);
+  color: var(--accent-warm);
+}
+
 /* ───────── Dark mode: black ground, spray-gold/silver threads, Athenian-white circle borders ───────── */
 :root[data-theme="dark"] {
   --ink: #f3efe6; /* Athenian white: warm marble white */

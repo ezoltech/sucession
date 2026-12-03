@@ -159,7 +159,7 @@ export default function App() {
   const [immersive, setImmersive] = useState(false);
   const [folded, setFolded] = useState(false); // whole sidebar (rail + panel) folded away, only the round arrow left
   const [theme, setTheme] = useState(readTheme); // "light" | "dark"
-  const [centerLang, setCenterLang] = useState("geez"); // "geez" | "amharic" — only for the centre circle
+  const [centerLang, setCenterLang] = useState("amharic"); // "geez" | "amharic" | "english" — only for the centre circle
   const [introKey, setIntroKey] = useState(0);
   const [loadProgress, setLoadProgress] = useState(0); // 0 → 1
   const [loadDone, setLoadDone] = useState(false);
@@ -372,7 +372,7 @@ export default function App() {
           nextLayer={nextLayer}
           collapsed={collapsed}
           centerLang={centerLang}
-          onToggleLang={() => setCenterLang((l) => (l === "geez" ? "amharic" : "geez"))}
+          onToggleLang={setCenterLang}
           onToggle={() => setCollapsed((c) => !c)}
           onSelect={select}
           onSelectLayer={selectLayer}
