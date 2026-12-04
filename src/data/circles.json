@@ -27,22 +27,58 @@
       "The Ethiopian Orthodox Tewahedo Church commemorates nine great feasts and nine minor feasts of our Lord: the Annunciation, Nativity, Baptism, Transfiguration, Hosanna, Crucifixion, Resurrection, Ascension, and Pentecost, together with the lesser commemorations listed in the Synaxarium. The commemoration of the Son is observed on the 29th of every Ethiopian month."
     ],
     "details": [
-      { "label": "፱ቱ ዓበይት በዓላት", "value": "ትስብእት (መጋቢት ፳፱) · ልደት (ታኅሣሥ ፳፱) · ጥምቀት (ጥር ፲፩) · ደብረ ታቦር (ነሐሴ ፲፫) · ሆሣዕና · ስቅለት · ትንሣኤ · ዕርገት · ጰራቅሊጦስ" },
-      { "label": "፱ቱ ንኡሳን በዓላት", "value": "ስብከት · ብርሃን · ኖላዊ · ግዝረት (ጥር ፮) · ልደተ ስምዖን (የካቲት ፰) · ቃና ዘገሊላ (ጥር ፲፪) · ደብረ ዘይት · መስቀል (መስከረም ፲፯ · መጋቢት ፲)" },
-      { "label": "ወርኀዊ በዓል", "value": "በኵሉ ወርኅ በ፳፱ (29) ዕለት" },
-      { "label": "ምንጭ", "value": "መጽሐፍ ቅዱስ (ግዕዝ) · መጽሐፈ ስንክሳር" }
+      {
+        "label": "፱ቱ ዓበይት በዓላት",
+        "value": "ትስብእት (መጋቢት ፳፱) · ልደት (ታኅሣሥ ፳፱) · ጥምቀት (ጥር ፲፩) · ደብረ ታቦር (ነሐሴ ፲፫) · ሆሣዕና · ስቅለት · ትንሣኤ · ዕርገት · ጰራቅሊጦስ"
+      },
+      {
+        "label": "፱ቱ ንኡሳን በዓላት",
+        "value": "ስብከት · ብርሃን · ኖላዊ · ግዝረት (ጥር ፮) · ልደተ ስምዖን (የካቲት ፰) · ቃና ዘገሊላ (ጥር ፲፪) · ደብረ ዘይት · መስቀል (መስከረም ፲፯ · መጋቢት ፲)"
+      },
+      {
+        "label": "ወርኀዊ በዓል",
+        "value": "በኵሉ ወርኅ በ፳፱ (29) ዕለት"
+      },
+      {
+        "label": "ምንጭ",
+        "value": "መጽሐፍ ቅዱስ (ግዕዝ) · መጽሐፈ ስንክሳር"
+      }
     ],
     "detailsAmharic": [
-      { "label": "ዘጠኙ ዓበይት በዓላት", "value": "ስብከት · ልደት · ጥምቀት · ለቃና ዘገሊላ · ደብረ ታቦር · ሆሣዕና · ስቅለት · ትንሣኤ · ዕርገት · ጰራቅሊጦስ" },
-      { "label": "ዘጠኙ ንኡሳን በዓላት", "value": "ስብከት · ብርሃን · ኖላዊ · ግዝረት · ልደተ ስምዖን · ቃና ዘገሊላ · ደብረ ዘይት · መስቀል" },
-      { "label": "ወርኃዊ በዓል", "value": "በየወሩ በ29ኛው ቀን" },
-      { "label": "ምንጭ", "value": "መጽሐፍ ቅዱስ · መጽሐፈ ስንክሳር" }
+      {
+        "label": "ዘጠኙ ዓበይት በዓላት",
+        "value": "ስብከት · ልደት · ጥምቀት · ለቃና ዘገሊላ · ደብረ ታቦር · ሆሣዕና · ስቅለት · ትንሣኤ · ዕርገት · ጰራቅሊጦስ"
+      },
+      {
+        "label": "ዘጠኙ ንኡሳን በዓላት",
+        "value": "ስብከት · ብርሃን · ኖላዊ · ግዝረት · ልደተ ስምዖን · ቃና ዘገሊላ · ደብረ ዘይት · መስቀል"
+      },
+      {
+        "label": "ወርኃዊ በዓል",
+        "value": "በየወሩ በ29ኛው ቀን"
+      },
+      {
+        "label": "ምንጭ",
+        "value": "መጽሐፍ ቅዱስ · መጽሐፈ ስንክሳር"
+      }
     ],
     "detailsEnglish": [
-      { "label": "Nine Great Feasts", "value": "Annunciation · Nativity · Baptism · Wedding at Cana · Transfiguration · Hosanna · Crucifixion · Resurrection · Ascension · Pentecost" },
-      { "label": "Nine Minor Feasts", "value": "Nativity of Simeon · Child in the Temple · Marriage at Cana · Entry into the Temple · Mission of the Twelve · Palm Sunday · Cross · Other commemorations" },
-      { "label": "Monthly Feast", "value": "The Son is commemorated on the 29th day of every Ethiopian month" },
-      { "label": "Sources", "value": "Holy Bible · Ethiopian Synaxarium" }
+      {
+        "label": "Nine Great Feasts",
+        "value": "Annunciation · Nativity · Baptism · Wedding at Cana · Transfiguration · Hosanna · Crucifixion · Resurrection · Ascension · Pentecost"
+      },
+      {
+        "label": "Nine Minor Feasts",
+        "value": "Nativity of Simeon · Child in the Temple · Marriage at Cana · Entry into the Temple · Mission of the Twelve · Palm Sunday · Cross · Other commemorations"
+      },
+      {
+        "label": "Monthly Feast",
+        "value": "The Son is commemorated on the 29th day of every Ethiopian month"
+      },
+      {
+        "label": "Sources",
+        "value": "Holy Bible · Ethiopian Synaxarium"
+      }
     ]
   },
   "layers": [
@@ -57,8 +93,29 @@
           "Ember Covenant takes up the Progenitor's horns and burns them down to the root. It is a promise kept by fire."
         ],
         "details": [
-          { "label": "Year", "value": "2022" },
-          { "label": "Medium", "value": "Oil on panel" }
+          {
+            "label": "Year",
+            "value": "2022"
+          },
+          {
+            "label": "Medium",
+            "value": "Oil on panel"
+          }
+        ],
+        "titleEnglish": "The 12 apostles",
+        "descriptionEnglish": [
+          "The first heir is darker than his parent, and his eyes are lit from within.",
+          "Ember Covenant takes up the Progenitor's horns and burns them down to the root. It is a promise kept by fire."
+        ],
+        "detailsEnglish": [
+          {
+            "label": "Year",
+            "value": "2022"
+          },
+          {
+            "label": "Medium",
+            "value": "Oil on panel"
+          }
         ]
       },
       {
@@ -71,8 +128,29 @@
           "The surface is covered in channels, maps of every current the vessel crossed before it washed ashore."
         ],
         "details": [
-          { "label": "Year", "value": "2022" },
-          { "label": "Medium", "value": "Oil and wax" }
+          {
+            "label": "Year",
+            "value": "2022"
+          },
+          {
+            "label": "Medium",
+            "value": "Oil and wax"
+          }
+        ],
+        "titleEnglish": "Tidewater Oath",
+        "descriptionEnglish": [
+          "Salt water wears the bone into lace. Tidewater Oath is the inheritance that went out to sea and came back changed.",
+          "The surface is covered in channels, maps of every current the vessel crossed before it washed ashore."
+        ],
+        "detailsEnglish": [
+          {
+            "label": "Year",
+            "value": "2022"
+          },
+          {
+            "label": "Medium",
+            "value": "Oil and wax"
+          }
         ]
       },
       {
@@ -85,8 +163,29 @@
           "It is the heir that chose ceremony over sight, and it remembers the most."
         ],
         "details": [
-          { "label": "Year", "value": "2022" },
-          { "label": "Medium", "value": "Gold leaf on gesso" }
+          {
+            "label": "Year",
+            "value": "2022"
+          },
+          {
+            "label": "Medium",
+            "value": "Gold leaf on gesso"
+          }
+        ],
+        "titleEnglish": "Ocher Testament",
+        "descriptionEnglish": [
+          "Gilded and hollow-eyed, the Ocher Testament keeps the outward form and lets the inner light go.",
+          "It is the heir that chose ceremony over sight, and it remembers the most."
+        ],
+        "detailsEnglish": [
+          {
+            "label": "Year",
+            "value": "2022"
+          },
+          {
+            "label": "Medium",
+            "value": "Gold leaf on gesso"
+          }
         ]
       }
     ],
@@ -100,7 +199,23 @@
           "Bleached almost to nothing, Salt & Lineage is a record of everything the line survived.",
           "The fine black veins are not cracks. They are the names of every hand that held it."
         ],
-        "details": [{ "label": "Year", "value": "2023" }]
+        "details": [
+          {
+            "label": "Year",
+            "value": "2023"
+          }
+        ],
+        "titleEnglish": "Salt & Lineage",
+        "descriptionEnglish": [
+          "Bleached almost to nothing, Salt & Lineage is a record of everything the line survived.",
+          "The fine black veins are not cracked. They are the names of every hand that held it."
+        ],
+        "detailsEnglish": [
+          {
+            "label": "Year",
+            "value": "2023"
+          }
+        ]
       },
       {
         "title": "The Quiet Heir",
@@ -111,7 +226,23 @@
           "Charcoal and ram-horned, the Quiet Heir never asked to inherit anything.",
           "It watches from the outer ring, patient and unlit, waiting for the others to finish speaking."
         ],
-        "details": [{ "label": "Year", "value": "2023" }]
+        "details": [
+          {
+            "label": "Year",
+            "value": "2023"
+          }
+        ],
+        "titleEnglish": "The Quiet Heir",
+        "descriptionEnglish": [
+          "Charcoal and ram-horned, the Quiet Heir never asked to inherit anything.",
+          "It watches from the outer ring, patient and unlit, waiting for the others to finish speaking."
+        ],
+        "detailsEnglish": [
+          {
+            "label": "Year",
+            "value": "2023"
+          }
+        ]
       },
       {
         "title": "Cinder Psalm",
@@ -122,7 +253,23 @@
           "A hymn sung through clenched teeth. Cinder Psalm carries the Ember Covenant's fire into terracotta.",
           "Its glow is quieter but lasts longer, like a coal banked for the night."
         ],
-        "details": [{ "label": "Year", "value": "2023" }]
+        "details": [
+          {
+            "label": "Year",
+            "value": "2023"
+          }
+        ],
+        "titleEnglish": "Cinder Psalm",
+        "descriptionEnglish": [
+          "A hymn sung through clenched teeth. Cinder Psalm carries the Ember Covenant's fire into terracotta.",
+          "Its glow is quieter but lasts longer, like a coal banked for the night."
+        ],
+        "detailsEnglish": [
+          {
+            "label": "Year",
+            "value": "2023"
+          }
+        ]
       },
       {
         "title": "Verdigris Crown",
@@ -133,7 +280,23 @@
           "Copper turns green when it is left alone long enough. The Verdigris Crown is what neglect makes beautiful.",
           "Its curled horns close in on themselves like hands that have finished praying."
         ],
-        "details": [{ "label": "Year", "value": "2024" }]
+        "details": [
+          {
+            "label": "Year",
+            "value": "2024"
+          }
+        ],
+        "titleEnglish": "Verdigris Crown",
+        "descriptionEnglish": [
+          "Copper turns green when it is left alone long enough. The Verdigris Crown is what neglect makes beautiful.",
+          "Its curled horns close in on themselves like hands that have finished praying."
+        ],
+        "detailsEnglish": [
+          {
+            "label": "Year",
+            "value": "2024"
+          }
+        ]
       },
       {
         "title": "Lantern of Bone",
@@ -144,7 +307,23 @@
           "Soft and rose-coloured, with something burning behind the eyes.",
           "The Lantern of Bone is carried at the front of the procession so the rest of the line can find its way home."
         ],
-        "details": [{ "label": "Year", "value": "2024" }]
+        "details": [
+          {
+            "label": "Year",
+            "value": "2024"
+          }
+        ],
+        "titleEnglish": "Lantern of Bone",
+        "descriptionEnglish": [
+          "Soft and rose-colored, with something burning behind the eyes.",
+          "The Lantern of Bone is carried at the front of the procession so the rest of the line can find its way home."
+        ],
+        "detailsEnglish": [
+          {
+            "label": "Year",
+            "value": "2024"
+          }
+        ]
       },
       {
         "title": "The Last Surveyor",
@@ -155,7 +334,23 @@
           "The last Surveyor mapped every ring of the succession before closing the circle.",
           "Its gilded skull is etched with routes that lead back, without exception, to the centre."
         ],
-        "details": [{ "label": "Year", "value": "2026" }]
+        "details": [
+          {
+            "label": "Year",
+            "value": "2026"
+          }
+        ],
+        "titleEnglish": "The Last Surveyor",
+        "descriptionEnglish": [
+          "The last Surveyor mapped every ring of the succession before closing the circle.",
+          "Its gilded skull is etched with routes that lead back, without exception, to the center."
+        ],
+        "detailsEnglish": [
+          {
+            "label": "Year",
+            "value": "2026"
+          }
+        ]
       }
     ]
   ]

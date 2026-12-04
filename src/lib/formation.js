@@ -1,3 +1,5 @@
+import { localizedNodeData, ringName } from "./language";
+
 // Builds the radial formation: one fixed centre circle plus N concentric layers.
 // All values are in "world units"; the camera maps them to screen pixels.
 
@@ -356,7 +358,9 @@ function buildGroup(layersConfig, circleData, opt) {
       group: id,
       layer: layerNo,
       name: cfg.name || `Layer ${layerNo}`,
+      nameEnglish: cfg.nameEnglish,
       description: toArray(cfg.description),
+      descriptionEnglish: toArray(cfg.descriptionEnglish),
       cx,
       cy,
       R,
@@ -702,7 +706,7 @@ const fold = (s) =>
  * Looks at title, subtitle, description and details; titles rank first.
  * Returns [{ kind: "node" | "layer", id?, layer?, title, meta, score }] best match first.
  */
-export function searchFormation(formation, query, limit = 8) {
+export function searchFormation(formation, query, limit = 8, lang = "amharic") {
   const tokens = fold(query).split(/\s+/).filter(Boolean);
   if (!tokens.length) return [];
   const whole = tokens.join(" ");
@@ -727,7 +731,8 @@ export function searchFormation(formation, query, limit = 8) {
     id === "c" ? "" : (formation.groupById.get(id)?.name ?? "");
 
   formation.rings.forEach((ring, ri) => {
-    const title = fold(ring.name);
+    const displayRingName = ringName(ring.name, lang, ring.nameEnglish);
+    const title = fold(displayRingName);
     const s = score(
       [
         { text: title, weight: 10 },
@@ -739,7 +744,7 @@ export function searchFormation(formation, query, limit = 8) {
       hits.push({
         kind: "layer",
         layer: ring.key,
-        title: ring.name,
+        title: displayRingName,
         meta: [`Group · Layer ${ring.layer}`, armOf(ring.group)]
           .filter(Boolean)
           .join(" · "),
@@ -750,7 +755,7 @@ export function searchFormation(formation, query, limit = 8) {
 
   formation.nodes.forEach((n, i) => {
     if (n.data.isPlaceholder) return;
-    const d = n.data;
+    const d = localizedNodeData(n.data, lang, n);
     const title = fold(d.title);
     const s = score(
       [
@@ -765,7 +770,13 @@ export function searchFormation(formation, query, limit = 8) {
       title,
     );
     if (!s) return;
-    const group = n.ring ? formation.ringByKey.get(n.ring)?.name : "Centre";
+    const group = n.ring
+      ? ringName(
+          formation.ringByKey.get(n.ring)?.name,
+          lang,
+          formation.ringByKey.get(n.ring)?.nameEnglish,
+        )
+      : lang === "english" ? "Centre" : lang === "geez" ? "መካከል" : "መሃል";
     hits.push({
       kind: "node",
       id: n.id,

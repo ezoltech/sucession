@@ -1,3 +1,5 @@
+import { groupName, localizedNodeData, ringName, uiText } from "../lib/language";
+
 function Mark() {
   // Original mark: the formation itself, a centre with two rings of heirs.
   const ring = (R, n, rot, r) =>
@@ -37,6 +39,7 @@ const GROUP_CELL = {
 export default function Rail({
   brand,
   formation,
+  appLang = "amharic",
   selected,
   selectedLayer = null,
   activeGroup = "c",
@@ -52,12 +55,12 @@ export default function Rail({
   // the outer ring has no centre circle, so it only lists its layer(s)
   const chapters = [
     ...(group.center
-      ? [{ key: "centre", num: 0, label: "Centre", nodes: [group.center] }]
+      ? [{ key: "centre", num: 0, label: uiText(appLang, "centre"), nodes: [group.center] }]
       : []),
     ...group.rings.map((r) => ({
       key: r.key,
       num: r.layer,
-      label: r.name,
+      label: ringName(r.name, appLang, r.nameEnglish),
       nodes: r.nodes,
     })),
   ];
@@ -86,9 +89,9 @@ export default function Rail({
                   type="button"
                   className={`rail-group rail-group-ring${here ? " is-active" : ""}`}
                   onClick={() => onSelect(g.nodes[0].id)}
-                  aria-label={`${g.name} group`}
+                  aria-label={`${groupName(g.name, appLang)} ${uiText(appLang, "group")}`}
                   aria-pressed={here}
-                  title={g.name}
+                  title={groupName(g.name, appLang)}
                 />
               );
             const [row, col] = GROUP_CELL[g.id] ?? [2, 2];
@@ -99,9 +102,9 @@ export default function Rail({
                 className={`rail-group${here ? " is-active" : ""}`}
                 style={{ gridRow: row, gridColumn: col }}
                 onClick={() => onSelect(g.nodes[0].id)}
-                aria-label={g.id === "c" ? "Centre group" : `${g.name} group`}
+                aria-label={g.id === "c" ? `${uiText(appLang, "centre")} ${uiText(appLang, "group")}` : `${groupName(g.name, appLang)} ${uiText(appLang, "group")}`}
                 aria-pressed={here}
-                title={g.id === "c" ? "Centre" : g.name}
+                title={g.id === "c" ? uiText(appLang, "centre") : groupName(g.name, appLang)}
               />
             );
           })}
@@ -131,7 +134,7 @@ export default function Rail({
                         className={`chapter-item${n.id === selected?.id ? " is-current" : ""}`}
                         onClick={() => onSelect(n.id)}
                       >
-                        {n.data.title}
+                        {localizedNodeData(n.data, appLang, n).title}
                       </button>
                     </li>
                   ))}
@@ -147,13 +150,13 @@ export default function Rail({
 
       <div className="rail-links">
         <button type="button" onClick={onOverview}>
-          Overview
+          {uiText(appLang, "overview")}
         </button>
         <button type="button" onClick={onReplay}>
-          Replay
+          {uiText(appLang, "replay")}
         </button>
         <button type="button" onClick={onFullscreen}>
-          Fullscreen
+          {uiText(appLang, "fullscreen")}
         </button>
       </div>
       <span className="rail-end" aria-hidden="true" />

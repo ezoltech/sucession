@@ -10,6 +10,7 @@ import {
 import { ease } from "../lib/easing";
 import { NODE_R } from "../lib/formation";
 import { optimizedImageUrl } from "../lib/images";
+import { localizedNodeData, ringName } from "../lib/language";
 
 const TITLE_K = 1.3; // title baseline radius (× node radius)
 const SUB_K = 1.52; // subtitle baseline radius
@@ -172,6 +173,7 @@ const Hits = memo(function Hits({ group, onPick, onHover }) {
 export default function Formation({
   formation,
   stage,
+  appLang = "amharic",
   selectedId,
   hoveredId,
   activeLayer = null,
@@ -918,7 +920,7 @@ export default function Formation({
                     startOffset="50%"
                     textAnchor="middle"
                   >
-                    {ring.name}
+                    {ringName(ring.name, appLang, ring.nameEnglish)}
                   </textPath>
                 </text>
               );
@@ -929,6 +931,7 @@ export default function Formation({
             <Node
               key={n.id}
               node={n}
+              appLang={appLang}
               delay={nodeDelay(n)}
               hovered={n.id === hoveredId}
               selected={n.id === selectedId}
@@ -966,6 +969,7 @@ function DrawCircle({ className, cx, cy, r, delay, duration, style }) {
 
 const Node = memo(function Node({
   node: n,
+  appLang,
   delay,
   hovered,
   selected,
@@ -976,6 +980,7 @@ const Node = memo(function Node({
   onSelect,
 }) {
   const { data } = n;
+  const localized = localizedNodeData(data, appLang, n);
   const origin = { transformOrigin: `${n.x}px ${n.y}px` };
   const tfs = n.r * TITLE_FS * fit.t;
   const sfs = n.r * SUB_FS * fit.s;
@@ -996,7 +1001,7 @@ const Node = memo(function Node({
       }}
       role="button"
       tabIndex={-1}
-      aria-label={`${data.title}${data.subtitle ? `, ${data.subtitle}` : ""}`}
+      aria-label={`${localized.title}${localized.subtitle ? `, ${localized.subtitle}` : ""}`}
     >
       <g className="node-in" style={{ ...origin, "--delay": `${delay}ms` }}>
         <circle className="select-ring" cx={n.x} cy={n.y} r={n.r * SELECT_K} />
@@ -1034,10 +1039,10 @@ const Node = memo(function Node({
               startOffset="50%"
               textAnchor="middle"
             >
-              {data.title}
+              {localized.title}
             </textPath>
           </text>
-          {data.subtitle && (
+          {localized.subtitle && (
             <text
               className="label-sub"
               style={{ fontSize: sfs, letterSpacing: sfs * 0.14 }}
@@ -1047,7 +1052,7 @@ const Node = memo(function Node({
                 startOffset="50%"
                 textAnchor="middle"
               >
-                {data.subtitle}
+                {localized.subtitle}
               </textPath>
             </text>
           )}

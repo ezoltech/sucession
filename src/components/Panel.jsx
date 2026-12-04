@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { searchFormation } from "../lib/formation";
 import { optimizedImageUrl } from "../lib/images";
+import { groupName as localizeGroupName, localizedNodeData, ringName as localizeRingName, uiText } from "../lib/language";
 
 const enter = {
   initial: { opacity: 0, y: 8, filter: "blur(6px)" },
@@ -105,7 +106,7 @@ function MiniMap({
 }
 
 // Search box: Enter (or the Search button) jumps to the best match; Enter again goes to the next match.
-function Search({ formation, onSelect, onSelectLayer }) {
+function Search({ formation, appLang, onSelect, onSelectLayer }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [cursor, setCursor] = useState(0);
@@ -113,8 +114,8 @@ function Search({ formation, onSelect, onSelectLayer }) {
   const inputRef = useRef(null);
   const q = query.trim();
   const results = useMemo(
-    () => searchFormation(formation, q, 8),
-    [formation, q],
+    () => searchFormation(formation, q, 8, appLang),
+    [formation, q, appLang],
   );
 
   const go = (res, idx) => {
@@ -173,8 +174,8 @@ function Search({ formation, onSelect, onSelectLayer }) {
           className="search-input"
           type="text"
           value={query}
-          placeholder="Search circles and groups"
-          aria-label="Search circles and groups"
+          placeholder={uiText(appLang, "search")}
+          aria-label={uiText(appLang, "search")}
           autoComplete="off"
           spellCheck={false}
           enterKeyHint="search"
@@ -243,6 +244,7 @@ function Search({ formation, onSelect, onSelectLayer }) {
 export default function Panel({
   site,
   formation,
+  appLang = "amharic",
   selected,
   layer = null,
   layerColor = null,
@@ -263,7 +265,9 @@ export default function Panel({
   const centre = formation.nodes[0];
   const isNode = !!selected;
   const isLayer = !isNode && !!layer;
-  const d = selected?.data;
+  const d = selected ? localizedNodeData(selected.data, appLang, selected) : null;
+  const displayRingName = ringName ? localizeRingName(ringName, appLang) : "";
+  const displayGroupName = group ? localizeGroupName(group.name, appLang) : "";
   // Is the selected node the centre circle? (layer 0, group "c")
   const isCentre = isNode && selected.layer === 0 && selected.group === "c";
   // For the centre circle, resolve text based on language toggle
@@ -319,12 +323,15 @@ export default function Panel({
     ? selected.layer === 0
       ? group.id === "c"
         ? "Centre"
-        : `${group.name} centre`
-      : ringName
+        : `${displayGroupName} ${appLang === "english" ? "centre" : "መማእከል"}`
+      : displayRingName
     : isLayer
-      ? layer.name
+      ? localizeRingName(layer.name, appLang, layer.nameEnglish)
       : site.collectionTitle;
-  const groupTag = (g) => (g.id === "c" ? "Centre" : g.name);
+  const groupTag = (g) =>
+    g.id === "c"
+      ? uiText(appLang, "centre")
+      : localizeGroupName(g.name, appLang);
   // groups that have layers of their own; a plain single-circle arm has nothing to list
   const layered = formation.groups.filter((g) => g.rings.length > 0);
 
@@ -354,6 +361,7 @@ export default function Panel({
 
       <Search
         formation={formation}
+        appLang={appLang}
         onSelect={onSelect}
         onSelectLayer={onSelectLayer}
       />
@@ -370,7 +378,7 @@ export default function Panel({
             <h2 className="panel-title">
               {isNode
                 ? (isCentre ? centreTitle : d.title)
-                : isLayer ? layer.name : site.collectionTitle}
+                : isLayer ? localizeRingName(layer.name, appLang, layer.nameEnglish) : site.collectionTitle}
             </h2>
             <p className="owner">
               {isLayer ? (
@@ -401,7 +409,7 @@ export default function Panel({
               {isLayer ? (
                 <div
                   className="token token-layer"
-                  title={layer.name}
+                  title={localizeRingName(layer.name, appLang, layer.nameEnglish)}
                   style={{ "--hl": layerColor || undefined }}
                 >
                   <span className="layer-ring" />
@@ -469,7 +477,7 @@ export default function Panel({
                       </button>
                     </div>
                   )}
-                  <h3 className="section-label">Notes</h3>
+                  <h3 className="section-label">{uiText(appLang, "notes")}</h3>
                   {(isCentre ? centreDesc : d.description).length ? (
                     (isCentre ? centreDesc : d.description).map((p, i) => <p key={i}>{p}</p>)
                   ) : (
@@ -492,9 +500,11 @@ export default function Panel({
             ) : isLayer ? (
               <>
                 <section className="notes">
-                  <h3 className="section-label">About this group</h3>
-                  {layer.description.length ? (
-                    layer.description.map((p, i) => <p key={i}>{p}</p>)
+                  <h3 className="section-label">
+                    {appLang === "english" ? "About this group" : appLang === "amharic" ? "ስለዚህ ቡድን" : "ስለዚህ ቡድን"}
+                  </h3>
+                  {(appLang === "english" ? layer.descriptionEnglish || layer.description : layer.description).length ? (
+                    (appLang === "english" ? layer.descriptionEnglish || layer.description : layer.description).map((p, i) => <p key={i}>{p}</p>)
                   ) : (
                     <p className="muted">
                       No group description yet. Add a "description" for this
@@ -520,12 +530,12 @@ export default function Panel({
                     <dd>{layer.layer}</dd>
                   </div>
                   <div className="detail-row">
-                    <dt>Circles</dt>
+                    <dt>{uiText(appLang, "circles")}</dt>
                     <dd>{layer.count}</dd>
                   </div>
                 </dl>
                 <section className="members">
-                  <h3 className="section-label">Circles in this group</h3>
+                  <h3 className="section-label">{uiText(appLang, "circlesInGroup")}</h3>
                   <ul className="member-list">
                     {layer.nodes.map((n) => (
                       <li key={n.id}>
@@ -542,7 +552,7 @@ export default function Panel({
                                 : undefined
                             }
                           />
-                          <span className="member-title">{n.data.title}</span>
+                          <span className="member-title">{localizedNodeData(n.data, appLang, n).title}</span>
                           {n.data.subtitle && (
                             <span className="member-sub">
                               {n.data.subtitle}
@@ -557,7 +567,7 @@ export default function Panel({
             ) : (
               <>
                 <section className="poem">
-                  {site.intro.map((stanza, i) => (
+                  {(appLang === "english" ? site.introEnglish || site.intro : site.intro).map((stanza, i) => (
                     <div key={i} className="stanza">
                       {stanza.map((line, j) => (
                         <p key={j}>{line}</p>
@@ -566,14 +576,14 @@ export default function Panel({
                   ))}
                 </section>
                 <section className="notes">
-                  <h3 className="section-label">Notes</h3>
-                  {site.notes.map((p, i) => (
+                  <h3 className="section-label">{uiText(appLang, "notes")}</h3>
+                  {(appLang === "english" ? site.notesEnglish || site.notes : site.notes).map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
                 </section>
                 {formation.rings.length > 0 && (
                   <section className="members">
-                    <h3 className="section-label">Groups</h3>
+                    <h3 className="section-label">{uiText(appLang, "groups")}</h3>
                     {layered.map((g) => (
                       <div key={g.id} className="member-set">
                         {layered.length > 1 && (
@@ -594,7 +604,7 @@ export default function Panel({
                                 onClick={() => onSelectLayer(r.key)}
                               >
                                 <span className="member-num">{r.layer}</span>
-                                <span className="member-title">{r.name}</span>
+                                <span className="member-title">{localizeRingName(r.name, appLang, r.nameEnglish)}</span>
                                 <span className="member-sub">{r.count}</span>
                               </button>
                             </li>
@@ -618,10 +628,10 @@ export default function Panel({
                 ? crossed
                   ? `${groupTag(group)}${group.id === "c" ? "" : " centre"}`
                   : "Centre"
-                : `${crossed && group.id !== "c" && group.name !== ringName ? `${group.name} · ` : ""}Layer ${selected.layer}${ringName && ringName !== `Layer ${selected.layer}` ? ` · ${ringName}` : ""}`
+                : `${crossed && group.id !== "c" && displayGroupName !== displayRingName ? `${displayGroupName} · ` : ""}${uiText(appLang, "layer")} ${selected.layer}${displayRingName && displayRingName !== `Layer ${selected.layer}` ? ` · ${displayRingName}` : ""}`
               : isLayer
-                ? `Group · ${layer.name}`
-                : "Circles"}
+                ? `${uiText(appLang, "group")} · ${localizeRingName(layer.name, appLang, layer.nameEnglish)}`
+                : uiText(appLang, "circles")}
           </span>
           <span className="edition-count">
             {isNode
@@ -641,14 +651,14 @@ export default function Panel({
                 onClick={() => onSelectLayer(prevLayer.key)}
                 className="pager-btn"
               >
-                <Chevron /> <span>{prevLayer.name}</span>
+                <Chevron /> <span>{localizeRingName(prevLayer.name, appLang, prevLayer.nameEnglish)}</span>
               </button>
               <button
                 type="button"
                 onClick={() => onSelectLayer(nextLayer.key)}
                 className="pager-btn pager-next"
               >
-                <span>{nextLayer.name}</span> <Chevron dir="right" />
+                <span>{localizeRingName(nextLayer.name, appLang, nextLayer.nameEnglish)}</span> <Chevron dir="right" />
               </button>
             </>
           ) : (
@@ -658,14 +668,14 @@ export default function Panel({
                 onClick={() => onSelect(prev.id)}
                 className="pager-btn"
               >
-                <Chevron /> <span>{prev.data.title}</span>
+                <Chevron /> <span>{localizedNodeData(prev.data, appLang, prev).title}</span>
               </button>
               <button
                 type="button"
                 onClick={() => onSelect(next.id)}
                 className="pager-btn pager-next"
               >
-                <span>{next.data.title}</span> <Chevron dir="right" />
+                <span>{localizedNodeData(next.data, appLang, next).title}</span> <Chevron dir="right" />
               </button>
             </>
           )}

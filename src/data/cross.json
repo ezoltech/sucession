@@ -9,14 +9,16 @@
         "subtitle": "",
         "image": "/images/demo/adam.jpg",
         "description": [],
-        "details": []
+        "details": [],
+        "titleEnglish": "Adam Abune"
       },
       "layers": [
         {
           "name": "",
           "circles": 4,
           "description": "",
-          "members": []
+          "members": [],
+          "nameEnglish": ""
         }
       ]
     },
@@ -27,14 +29,16 @@
         "subtitle": "",
         "image": "/images/demo/mary.jpg",
         "description": [],
-        "details": []
+        "details": [],
+        "titleEnglish": "Holy Mother of God in the region"
       },
       "layers": [
         {
           "name": "",
           "circles": 4,
           "description": "",
-          "members": []
+          "members": [],
+          "nameEnglish": ""
         }
       ]
     },
@@ -45,14 +49,16 @@
         "subtitle": "",
         "image": "/images/demo/anthony.jpg",
         "description": [],
-        "details": []
+        "details": [],
+        "titleEnglish": "Abba Antonis Monastic"
       },
       "layers": [
         {
           "name": "",
           "circles": 4,
           "description": "",
-          "members": []
+          "members": [],
+          "nameEnglish": ""
         }
       ]
     },
@@ -63,14 +69,16 @@
         "subtitle": "",
         "image": "/images/demo/georgem.jpg",
         "description": [],
-        "details": []
+        "details": [],
+        "titleEnglish": "Martyrs Saint George"
       },
       "layers": [
         {
           "name": "",
           "circles": 4,
           "description": "",
-          "members": []
+          "members": [],
+          "nameEnglish": ""
         }
       ]
     }

@@ -11,6 +11,7 @@ import Formation from "./components/Formation";
 import Panel from "./components/Panel";
 import Rail from "./components/Rail";
 import { buildFormation, randomHighlight } from "./lib/formation";
+import { localizedNodeData, ringName, uiText } from "./lib/language";
 import layers from "./data/layers.json";
 import circles from "./data/circles.json";
 import cross from "./data/cross.json";
@@ -159,7 +160,15 @@ export default function App() {
   const [immersive, setImmersive] = useState(false);
   const [folded, setFolded] = useState(false); // whole sidebar (rail + panel) folded away, only the round arrow left
   const [theme, setTheme] = useState(readTheme); // "light" | "dark"
-  const [centerLang, setCenterLang] = useState("amharic"); // "geez" | "amharic" | "english" — only for the centre circle
+  const [appLang, setAppLang] = useState(() => {
+    try {
+      const saved = localStorage.getItem("succession-language");
+      return ["geez", "amharic", "english"].includes(saved) ? saved : "amharic";
+    } catch {
+      return "amharic";
+    }
+  });
+  const centerLang = appLang;
   const [introKey, setIntroKey] = useState(0);
   const [loadProgress, setLoadProgress] = useState(0); // 0 → 1
   const [loadDone, setLoadDone] = useState(false);
@@ -175,6 +184,14 @@ export default function App() {
       /* private mode: the choice just isn't remembered */
     }
   }, [theme]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("succession-language", appLang);
+    } catch {
+      /* private mode: the choice just isn't remembered */
+    }
+  }, [appLang]);
 
   const selected = order.find((n) => n.id === selectedId) || null;
   const layer =
@@ -287,12 +304,12 @@ export default function App() {
 
   useEffect(() => {
     const title = selected
-      ? selected.data.title
+      ? localizedNodeData(selected.data, appLang, selected).title
       : layer
-        ? layer.name
+        ? ringName(layer.name, appLang, layer.nameEnglish)
         : site.collectionTitle;
     document.title = `${title} · ${site.brand}`;
-  }, [selected, layer]);
+  }, [selected, layer, appLang]);
 
   // ───── Image preload: fills the loading bar as images resolve ─────
   useEffect(() => {
@@ -327,6 +344,7 @@ export default function App() {
         key={introKey}
         formation={formation}
         stage={stage}
+        appLang={appLang}
         selectedId={selectedId}
         hoveredId={hoveredId}
         activeLayer={layer ? layer.key : null}
@@ -341,6 +359,7 @@ export default function App() {
         <Rail
           brand={site.brand}
           formation={formation}
+          appLang={appLang}
           selected={selected}
           selectedLayer={layer ? layer.key : null}
           activeGroup={group.id}
@@ -361,6 +380,7 @@ export default function App() {
         <Panel
           site={site}
           formation={formation}
+          appLang={appLang}
           selected={selected}
           layer={layer}
           layerColor={layer ? layerColor : null}
@@ -372,7 +392,7 @@ export default function App() {
           nextLayer={nextLayer}
           collapsed={collapsed}
           centerLang={centerLang}
-          onToggleLang={setCenterLang}
+          onToggleLang={setAppLang}
           onToggle={() => setCollapsed((c) => !c)}
           onSelect={select}
           onSelectLayer={selectLayer}
@@ -417,7 +437,7 @@ export default function App() {
           title="Star this project on GitHub"
         >
           <StarIcon />
-          <span>Star on GitHub</span>
+          <span>{uiText(appLang, "star")}</span>
         </a>
 
         <button
@@ -432,7 +452,7 @@ export default function App() {
           }
         >
           {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          <span>{theme === "dark" ? "Light" : "Dark"}</span>
+          <span>{theme === "dark" ? uiText(appLang, "light") : uiText(appLang, "dark")}</span>
         </button>
 
         <button
@@ -465,7 +485,17 @@ export default function App() {
       </div>
 
       <p className="hint" aria-hidden="true">
-        {immersive
+        {appLang === "english"
+          ? immersive
+            ? selected || layer
+              ? "← → to move · esc to exit full screen"
+              : "hover to read · click to enter · esc to exit full screen"
+            : layer
+              ? "← → to change group · esc to return"
+              : selected
+                ? "← → to move · esc to return"
+                : "hover to read · click to enter"
+          : immersive
           ? selected || layer
             ? "← → to move · esc to exit full screen"
             : "hover to read · click to enter · esc to exit full screen"
